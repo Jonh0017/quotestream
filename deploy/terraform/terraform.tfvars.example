@@ -1,0 +1,47 @@
+# Copie para terraform.tfvars e preencha. Nenhum destes valores tem padrão
+# seguro — todos apontam para recursos que só existem na sua conta.
+
+# --- Rede -------------------------------------------------------------------
+vpc_id             = "vpc-0123456789abcdef0"
+private_subnet_ids = ["subnet-0aaa", "subnet-0bbb"] # com saída via NAT
+public_subnet_ids  = ["subnet-0ccc", "subnet-0ddd"] # para o ALB
+
+# --- Imagens (preenchidas pelo pipeline após o push no ECR) -----------------
+ingester_image   = "123456789012.dkr.ecr.us-east-1.amazonaws.com/quotestream-ingester:latest"
+aggregator_image = "123456789012.dkr.ecr.us-east-1.amazonaws.com/quotestream-aggregator:latest"
+api_image        = "123456789012.dkr.ecr.us-east-1.amazonaws.com/quotestream-api:latest"
+gateway_image    = "123456789012.dkr.ecr.us-east-1.amazonaws.com/quotestream-ws-gateway:latest"
+loader_image     = "123456789012.dkr.ecr.us-east-1.amazonaws.com/quotestream-loader:latest"
+
+# --- Segredos (crie no Secrets Manager antes do apply) ----------------------
+# O segredo da Alpaca deve ter as chaves "api_key" e "api_secret".
+alpaca_secret_arn        = "arn:aws:secretsmanager:us-east-1:123456789012:secret:quotestream/alpaca-AbCdEf"
+redis_auth_secret_arn    = "arn:aws:secretsmanager:us-east-1:123456789012:secret:quotestream/redis-AbCdEf"
+gateway_token_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:quotestream/gateway-AbCdEf"
+
+# Mesmo valor guardado em redis_auth_secret_arn. O ElastiCache precisa dele em
+# texto no apply; as tasks o recebem pelo Secrets Manager.
+redis_auth_token = "troque-por-um-token-de-no-minimo-16-caracteres"
+
+# --- Borda ------------------------------------------------------------------
+acm_certificate_arn = "arn:aws:acm:us-east-1:123456789012:certificate/00000000-0000-0000-0000-000000000000"
+jwt_issuer          = "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_aBcDeFgHi"
+jwt_audience        = ["quotestream-api"]
+
+# '*' desativa a proteção contra CSWSH no WebSocket. Use domínios explícitos.
+allowed_origins = ["https://app.example.com"]
+
+# --- Alarmes ----------------------------------------------------------------
+alarm_topic_arn = "arn:aws:sns:us-east-1:123456789012:quotestream-alarms"
+
+# --- Capacidade e custo -----------------------------------------------------
+symbols = ["AAPL", "MSFT"]
+
+# MAIOR ALAVANCA DE CUSTO do sistema: cada tick é um registro escrito no
+# Timestream. Desligar mantém velas e indicadores intactos.
+write_ticks = true
+
+ingester_desired_count   = 2
+aggregator_desired_count = 2
+api_desired_count        = 2
+gateway_desired_count    = 2

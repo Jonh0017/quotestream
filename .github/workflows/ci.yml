@@ -1,0 +1,145 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+env:
+  AWS_REGION: us-east-1
+  ECR_REPOSITORY: quotestream
+
+permissions:
+  contents: read
+  id-token: write # necessário para o OIDC assumir a role da AWS sem chave estática
+
+jobs:
+  test:
+    name: Testes e análise estática
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # A versão vem do go.mod: a diretiva `toolchain` é atualizada quando o
+      # govulncheck acusa CVE na biblioteca padrão, e o CI acompanha sozinho.
+      # Fixar a versão aqui criaria duas fontes de verdade que divergem em
+      # silêncio.
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Verificar formatação
+        run: |
+          fmt=$(gofmt -l .)
+          if [ -n "$fmt" ]; then
+            echo "Arquivos fora do padrão gofmt:"; echo "$fmt"; exit 1
+          fi
+
+      - name: go vet
+        run: go vet ./...
+
+      - uses: golangci/golangci-lint-action@v6
+        with:
+          version: latest
+          args: --timeout=5m
+
+      # O detector de corridas é obrigatório: o ingester roda dezenas de
+      # goroutines compartilhando contadores e buffers. Uma corrida silenciosa
+      # aqui vira corrupção de dados de mercado em produção.
+      - name: Testes com detector de corridas
+        run: go test -race -covermode=atomic -coverprofile=coverage.out ./...
+
+      - name: Relatório de cobertura
+        run: go tool cover -func=coverage.out | tail -n 1
+
+      - name: Verificar vulnerabilidades conhecidas
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+          govulncheck ./...
+
+  build-push:
+    name: Build e push para o ECR
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [ingester, aggregator, api, ws-gateway, loader]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Autenticar na AWS via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login no Amazon ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build e push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          build-args: |
+            SERVICE=${{ matrix.service }}
+            VERSION=${{ github.sha }}
+          tags: |
+            ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}-${{ matrix.service }}:${{ github.sha }}
+            ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}-${{ matrix.service }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Escanear imagem
+        run: |
+          aws ecr wait image-scan-complete \
+            --repository-name ${{ env.ECR_REPOSITORY }}-${{ matrix.service }} \
+            --image-id imageTag=${{ github.sha }} || true
+          aws ecr describe-image-scan-findings \
+            --repository-name ${{ env.ECR_REPOSITORY }}-${{ matrix.service }} \
+            --image-id imageTag=${{ github.sha }} \
+            --query 'imageScanFindings.findingSeverityCounts'
+
+  deploy:
+    name: Deploy no ECS
+    needs: build-push
+    runs-on: ubuntu-latest
+    environment: production
+    strategy:
+      # Sequencial e não paralelo: a ordem importa. O aggregator sobe antes do
+      # gateway para que os clientes não reconectem em um gateway que ainda não
+      # tem dados chegando pelo Redis.
+      #
+      # O `loader` fica de fora de propósito: é uma task agendada pelo
+      # EventBridge, não um serviço do ECS. Basta a imagem nova no ECR — a
+      # próxima execução já a utiliza.
+      max-parallel: 1
+      matrix:
+        service: [ingester, aggregator, api, ws-gateway]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # Rolling update com minimumHealthyPercent=100: a nova task só recebe
+      # tráfego após passar no health check, e a antiga só é encerrada depois —
+      # a ingestão nunca fica sem nenhuma conexão ativa durante o deploy.
+      - name: Forçar novo deployment
+        run: |
+          aws ecs update-service \
+            --cluster quotestream-prod \
+            --service ${{ matrix.service }} \
+            --force-new-deployment
+          aws ecs wait services-stable \
+            --cluster quotestream-prod \
+            --services ${{ matrix.service }}

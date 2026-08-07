@@ -1,0 +1,22 @@
+# Segredos — as chaves da Alpaca nunca entram no repositório.
+.env
+.env.local
+*.pem
+
+# Binários
+bin/
+dist/
+service
+*.exe
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Go
+*.test
+coverage.out

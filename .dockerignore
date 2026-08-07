@@ -1,0 +1,11 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+deploy/terraform/.terraform
+deploy/terraform/*.tfstate*
+docs
+*.md
+bin
+dist
