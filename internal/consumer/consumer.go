@@ -23,7 +23,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/kinesis"
 	"github.com/aws/aws-sdk-go-v2/service/kinesis/types"
 
-	"github.com/jonhjinkins/quotestream/internal/resilience"
+	"github.com/Jonh0017/quotestream/internal/resilience"
 )
 
 // KinesisAPI é o subconjunto do cliente AWS usado aqui.

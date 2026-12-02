@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	appcfg "github.com/jonhjinkins/quotestream/internal/config"
-	"github.com/jonhjinkins/quotestream/internal/pubsub"
+	appcfg "github.com/Jonh0017/quotestream/internal/config"
+	"github.com/Jonh0017/quotestream/internal/pubsub"
 )
 
 // fakeSub registra as assinaturas feitas no barramento, para provar que o hub

@@ -14,11 +14,11 @@ import (
 	tsw "github.com/aws/aws-sdk-go-v2/service/timestreamwrite"
 	tswtypes "github.com/aws/aws-sdk-go-v2/service/timestreamwrite/types"
 
-	appcfg "github.com/jonhjinkins/quotestream/internal/config"
-	"github.com/jonhjinkins/quotestream/internal/indicators"
-	"github.com/jonhjinkins/quotestream/internal/market"
-	"github.com/jonhjinkins/quotestream/internal/pubsub"
-	"github.com/jonhjinkins/quotestream/internal/timestream"
+	appcfg "github.com/Jonh0017/quotestream/internal/config"
+	"github.com/Jonh0017/quotestream/internal/indicators"
+	"github.com/Jonh0017/quotestream/internal/market"
+	"github.com/Jonh0017/quotestream/internal/pubsub"
+	"github.com/Jonh0017/quotestream/internal/timestream"
 )
 
 // ---------------------------------------------------------------------------

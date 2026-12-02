@@ -17,7 +17,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/jonhjinkins/quotestream/internal/market"
+	"github.com/Jonh0017/quotestream/internal/market"
 )
 
 // Bar é uma vela fechada ou em construção.

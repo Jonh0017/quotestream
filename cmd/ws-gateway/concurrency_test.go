@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jonhjinkins/quotestream/internal/pubsub"
+	"github.com/Jonh0017/quotestream/internal/pubsub"
 )
 
 // O hub é o ponto mais concorrido do sistema: milhares de conexões entrando e

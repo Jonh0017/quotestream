@@ -26,9 +26,9 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	appcfg "github.com/jonhjinkins/quotestream/internal/config"
-	"github.com/jonhjinkins/quotestream/internal/market"
-	"github.com/jonhjinkins/quotestream/internal/pubsub"
+	appcfg "github.com/Jonh0017/quotestream/internal/config"
+	"github.com/Jonh0017/quotestream/internal/market"
+	"github.com/Jonh0017/quotestream/internal/pubsub"
 )
 
 func main() {

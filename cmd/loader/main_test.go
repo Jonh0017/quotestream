@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	appcfg "github.com/jonhjinkins/quotestream/internal/config"
-	"github.com/jonhjinkins/quotestream/internal/dynamo"
+	appcfg "github.com/Jonh0017/quotestream/internal/config"
+	"github.com/Jonh0017/quotestream/internal/dynamo"
 )
 
 func descartaLog() *slog.Logger {

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jonhjinkins/quotestream/internal/market"
+	"github.com/Jonh0017/quotestream/internal/market"
 )
 
 var base = time.Date(2026, 8, 6, 14, 30, 0, 0, time.UTC)

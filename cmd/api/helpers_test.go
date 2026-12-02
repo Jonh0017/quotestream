@@ -9,7 +9,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"github.com/valyala/fasthttp"
 
-	appcfg "github.com/jonhjinkins/quotestream/internal/config"
+	appcfg "github.com/Jonh0017/quotestream/internal/config"
 )
 
 // errInterno simula uma falha de infraestrutura cuja mensagem não pode chegar

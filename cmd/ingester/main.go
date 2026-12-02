@@ -40,10 +40,10 @@ import (
 	awskinesis "github.com/aws/aws-sdk-go-v2/service/kinesis"
 	"github.com/gorilla/websocket"
 
-	appcfg "github.com/jonhjinkins/quotestream/internal/config"
-	"github.com/jonhjinkins/quotestream/internal/kinesis"
-	"github.com/jonhjinkins/quotestream/internal/market"
-	"github.com/jonhjinkins/quotestream/internal/resilience"
+	appcfg "github.com/Jonh0017/quotestream/internal/config"
+	"github.com/Jonh0017/quotestream/internal/kinesis"
+	"github.com/Jonh0017/quotestream/internal/market"
+	"github.com/Jonh0017/quotestream/internal/resilience"
 )
 
 // symbolsPerConnection limita quantos tickers cada WebSocket assina.

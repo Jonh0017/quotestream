@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/jonhjinkins/quotestream/internal/market"
+	"github.com/Jonh0017/quotestream/internal/market"
 )
 
 func TestShardSymbols(t *testing.T) {

@@ -32,9 +32,9 @@ import (
 	awscfg "github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
 
-	appcfg "github.com/jonhjinkins/quotestream/internal/config"
-	"github.com/jonhjinkins/quotestream/internal/dynamo"
-	"github.com/jonhjinkins/quotestream/internal/market"
+	appcfg "github.com/Jonh0017/quotestream/internal/config"
+	"github.com/Jonh0017/quotestream/internal/dynamo"
+	"github.com/Jonh0017/quotestream/internal/market"
 )
 
 func main() {

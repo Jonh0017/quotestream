@@ -18,7 +18,7 @@ Alpaca WS → ingester → Kinesis → aggregator → Timestream → api (REST)
 
 ```bash
 # Dependências (já aplicadas neste repositório)
-go mod init github.com/jonhjinkins/quotestream
+go mod init github.com/Jonh0017/quotestream
 go get github.com/gorilla/websocket
 go get github.com/gofiber/fiber/v2
 go get github.com/redis/go-redis/v9

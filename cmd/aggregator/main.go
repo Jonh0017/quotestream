@@ -34,13 +34,13 @@ import (
 	tsq "github.com/aws/aws-sdk-go-v2/service/timestreamquery"
 	tsw "github.com/aws/aws-sdk-go-v2/service/timestreamwrite"
 
-	appcfg "github.com/jonhjinkins/quotestream/internal/config"
-	"github.com/jonhjinkins/quotestream/internal/consumer"
-	"github.com/jonhjinkins/quotestream/internal/indicators"
-	"github.com/jonhjinkins/quotestream/internal/market"
-	"github.com/jonhjinkins/quotestream/internal/ohlcv"
-	"github.com/jonhjinkins/quotestream/internal/pubsub"
-	"github.com/jonhjinkins/quotestream/internal/timestream"
+	appcfg "github.com/Jonh0017/quotestream/internal/config"
+	"github.com/Jonh0017/quotestream/internal/consumer"
+	"github.com/Jonh0017/quotestream/internal/indicators"
+	"github.com/Jonh0017/quotestream/internal/market"
+	"github.com/Jonh0017/quotestream/internal/ohlcv"
+	"github.com/Jonh0017/quotestream/internal/pubsub"
+	"github.com/Jonh0017/quotestream/internal/timestream"
 )
 
 func main() {

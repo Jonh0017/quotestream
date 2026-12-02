@@ -28,11 +28,11 @@ import (
 	"github.com/gofiber/fiber/v2/middleware/recover"
 	"github.com/gofiber/fiber/v2/middleware/requestid"
 
-	appcfg "github.com/jonhjinkins/quotestream/internal/config"
-	"github.com/jonhjinkins/quotestream/internal/dynamo"
-	"github.com/jonhjinkins/quotestream/internal/market"
-	"github.com/jonhjinkins/quotestream/internal/ohlcv"
-	"github.com/jonhjinkins/quotestream/internal/timestream"
+	appcfg "github.com/Jonh0017/quotestream/internal/config"
+	"github.com/Jonh0017/quotestream/internal/dynamo"
+	"github.com/Jonh0017/quotestream/internal/market"
+	"github.com/Jonh0017/quotestream/internal/ohlcv"
+	"github.com/Jonh0017/quotestream/internal/timestream"
 )
 
 func main() {

@@ -3,9 +3,9 @@ package timestream
 import (
 	"time"
 
-	"github.com/jonhjinkins/quotestream/internal/indicators"
-	"github.com/jonhjinkins/quotestream/internal/market"
-	"github.com/jonhjinkins/quotestream/internal/ohlcv"
+	"github.com/Jonh0017/quotestream/internal/indicators"
+	"github.com/Jonh0017/quotestream/internal/market"
+	"github.com/Jonh0017/quotestream/internal/ohlcv"
 )
 
 // Nomes das tabelas, espelhando o Terraform em deploy/terraform/storage.tf.

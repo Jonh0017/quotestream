@@ -1,4 +1,4 @@
-module github.com/jonhjinkins/quotestream
+module github.com/Jonh0017/quotestream
 
 go 1.25.12
 
